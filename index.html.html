@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titres Honorifiques — 11ème Division</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15100D;
+    --ink-2:#1E1712;
+    --parchment:#EDE3CC;
+    --blood:#8E2323;
+    --blood-2:#6E1919;
+    --ember:#C9A227;
+    --text-dark:#2B2118;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .waves{
+    height:54px;
+    background-image:radial-gradient(circle at 50% 100%, transparent 16px, rgba(201,162,39,0.16) 17px, transparent 18px);
+    background-size:34px 34px;
+    background-position:0 8px;
+    opacity:.8;
+  }
+  header.hero{
+    text-align:center;
+    padding:54px 20px 34px;
+    position:relative;
+  }
+  .emblem{margin:0 auto 18px; width:76px; height:76px; display:block;}
+  .kicker{
+    font-size:.72rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--ember);
+    margin:0 0 10px;
+  }
+  h1{
+    font-family:'Yuji Syuku', serif;
+    font-size:2.5rem;
+    line-height:1.2;
+    margin:0 0 12px;
+    color:var(--parchment);
+    text-shadow:0 2px 0 rgba(0,0,0,.4);
+  }
+  .hero p{
+    max-width:440px;
+    margin:0 auto;
+    color:#c9bfa4;
+    font-size:.95rem;
+    line-height:1.6;
+  }
+  .board{
+    max-width:640px;
+    margin:0 auto;
+    padding:10px 18px 70px;
+  }
+  .card-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:44px;
+    margin-top:20px;
+  }
+  .card{
+    position:relative;
+    background:var(--parchment);
+    color:var(--text-dark);
+    padding:34px 24px 22px;
+    box-shadow:0 16px 30px rgba(0,0,0,.5), inset 0 0 0 1px rgba(0,0,0,.06);
+    clip-path:polygon(0% 3%,5% 0%,10% 4%,15% 1%,20% 5%,25% 1%,30% 4%,35% 0%,40% 3%,45% 1%,50% 4%,55% 1%,60% 5%,65% 1%,70% 3%,75% 0%,80% 4%,85% 1%,90% 5%,95% 1%,100% 3%,100% 100%,0% 100%);
+    background-image:radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px), radial-gradient(rgba(0,0,0,.02) 1px, transparent 1px);
+    background-size:3px 3px, 5px 5px;
+    background-position:0 0, 1px 2px;
+    transition:transform .25s ease, box-shadow .25s ease;
+    opacity:0;
+    transform:translateY(18px) rotate(var(--tilt,0deg));
+    animation:riseIn .6s ease forwards;
+  }
+  .card:hover{
+    transform:translateY(-5px) rotate(var(--tilt,0deg));
+    box-shadow:0 22px 38px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.06);
+  }
+  .card:nth-child(1){--tilt:-1.4deg; animation-delay:.05s;}
+  .card:nth-child(2){--tilt:1.1deg; animation-delay:.2s;}
+  .card:nth-child(3){--tilt:-0.9deg; animation-delay:.35s;}
+  .card:nth-child(4){--tilt:1.3deg; animation-delay:.5s;}
+  @keyframes riseIn{to{opacity:1; transform:translateY(0) rotate(var(--tilt,0deg));}}
+  @media (prefers-reduced-motion:reduce){
+    .card{animation:none; opacity:1; transform:rotate(var(--tilt,0deg));}
+  }
+  .seal{
+    position:absolute;
+    top:-20px; left:50%;
+    transform:translateX(-50%) rotate(var(--tilt,0deg));
+    width:44px; height:44px;
+    border-radius:50%;
+    background:var(--blood);
+    box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.15);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Yuji Syuku', serif;
+    font-size:1.35rem;
+    color:var(--parchment);
+  }
+  .domain-tag{
+    display:inline-block;
+    background:var(--ink);
+    color:var(--parchment);
+    font-size:.66rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:5px 11px;
+    transform:rotate(-1deg);
+    margin-bottom:14px;
+  }
+  .card-head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:10px;
+  }
+  .card-head svg{width:42px; height:42px; color:var(--blood); flex-shrink:0;}
+  .card h2{
+    font-family:'Yuji Syuku', serif;
+    font-size:1.32rem;
+    margin:0;
+    line-height:1.25;
+    color:var(--text-dark);
+  }
+  .quote{
+    font-style:italic;
+    color:var(--blood-2);
+    font-size:.88rem;
+    margin:0 0 14px;
+    border-left:3px solid var(--ember);
+    padding-left:10px;
+  }
+  .criteria{
+    font-size:.92rem;
+    line-height:1.65;
+    margin:0 0 18px;
+  }
+  .card-foot{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    border-top:1px dashed #b9ac8a;
+    padding-top:12px;
+    font-size:.78rem;
+  }
+  .holder{color:#6b5f47; font-style:italic;}
+  .max-tag{
+    background:var(--ember);
+    color:var(--ink);
+    font-weight:700;
+    padding:3px 9px;
+    letter-spacing:.05em;
+  }
+  section.rules{
+    margin-top:56px;
+    background:var(--ink-2);
+    padding:30px 24px;
+    box-shadow:inset 0 0 0 1px rgba(201,162,39,.18);
+  }
+  section.rules h3{
+    font-family:'Yuji Syuku', serif;
+    color:var(--ember);
+    text-align:center;
+    font-size:1.3rem;
+    margin:0 0 20px;
+  }
+  section.rules ul{list-style:none; margin:0; padding:0;}
+  section.rules li{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    font-size:.9rem;
+    line-height:1.6;
+    color:#dccfb0;
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  section.rules li:last-child{border-bottom:none;}
+  section.rules li span.mark{flex-shrink:0;}
+  footer{
+    text-align:center;
+    padding:26px 20px 40px;
+    color:var(--ember);
+    font-size:.72rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="waves"></div>
+
+<header class="hero">
+  <svg class="emblem" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#EDE3CC"/>
+        <stop offset="1" stop-color="#9C917A"/>
+      </linearGradient>
+    </defs>
+    <line x1="20" y1="20" x2="100" y2="100" stroke="url(#blade)" stroke-width="7" stroke-linecap="round"/>
+    <line x1="100" y1="20" x2="20" y2="100" stroke="url(#blade)" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="60" cy="60" r="11" fill="#C9A227" stroke="#15100D" stroke-width="2.5"/>
+  </svg>
+  <p class="kicker">Gotei · Division du Combat</p>
+  <h1>Titres Honorifiques<br>de la 11ème Division</h1>
+  <p>Quatre titres, quatre légendes. Un seul nom peut porter chacun d'eux à la fois — celui qui s'investit le plus.</p>
+</header>
+
+<main class="board">
+  <div class="card-grid">
+
+    <!-- CARD 1 — FORGERON -->
+    <article class="card">
+      <div class="seal">一</div>
+      <span class="domain-tag">Forge &amp; Équipement</span>
+      <div class="card-head">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(-45 50 50)">
+            <rect x="46" y="22" width="8" height="42" rx="2" fill="currentColor"/>
+            <rect x="34" y="12" width="32" height="17" rx="3" fill="currentColor"/>
+          </g>
+          <circle cx="76" cy="30" r="2.6" fill="#C9A227"/>
+          <circle cx="83" cy="22" r="1.8" fill="#C9A227"/>
+          <circle cx="70" cy="20" r="1.6" fill="#C9A227"/>
+        </svg>
+        <h2>Maître Forgeron de la Onzième</h2>
+      </div>
+      <p class="quote">« Ni le feu ni l'acier ne mentent. »</p>
+      <p class="criteria">Décerné à celui dont les lames et pièces d'armure sont les plus solides et les plus recherchées de la division — le premier sollicité dès qu'un équipement sur-mesure est nécessaire.</p>
+      <div class="card-foot">
+        <span class="holder">Détenteur actuel : à définir</span>
+        <span class="max-tag">1 détenteur max</span>
+      </div>
+    </article>
+
+    <!-- CARD 2 — FORMATEUR -->
+    <article class="card">
+      <div class="seal">二</div>
+      <span class="domain-tag">Formation</span>
+      <div class="card-head">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 25 L48 20 L48 78 L10 83 Z" fill="currentColor" opacity=".92"/>
+          <path d="M90 25 L52 20 L52 78 L90 83 Z" fill="currentColor" opacity=".92"/>
+          <path d="M50 4 C46 9 44 13 50 17 C56 13 54 9 50 4 Z" fill="#C9A227"/>
+        </svg>
+        <h2>Sensei Suprême</h2>
+      </div>
+      <p class="quote">« Un maître se juge à la force de ses élèves. »</p>
+      <p class="criteria">Décerné à celui qui forme le plus de membres, transmet le kenjutsu et fait progresser le plus grand nombre de recrues au sein de la division.</p>
+      <div class="card-foot">
+        <span class="holder">Détenteur actuel : à définir</span>
+        <span class="max-tag">1 détenteur max</span>
+      </div>
+    </article>
+
+    <!-- CARD 3 — TECHNIQUE -->
+    <article class="card">
+      <div class="seal">三</div>
+      <span class="domain-tag">Combat Technique</span>
+      <div class="card-head">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="34" stroke="currentColor" stroke-width="5"/>
+          <circle cx="50" cy="50" r="21" stroke="currentColor" stroke-width="5"/>
+          <circle cx="50" cy="50" r="8" fill="currentColor"/>
+          <line x1="14" y1="86" x2="86" y2="14" stroke="#C9A227" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+        <h2>Lame Chirurgicale</h2>
+      </div>
+      <p class="quote">« La précision tranche plus profond que la force. »</p>
+      <p class="criteria">Décerné à celui dont le combat est le plus élaboré — feintes, contre-attaques et kenjutsu avancé — loin de la simple force brute.</p>
+      <div class="card-foot">
+        <span class="holder">Détenteur actuel : à définir</span>
+        <span class="max-tag">1 détenteur max</span>
+      </div>
+    </article>
+
+    <!-- CARD 4 — ORGANISATEUR -->
+    <article class="card">
+      <div class="seal">四</div>
+      <span class="domain-tag">Organisation d'activités</span>
+      <div class="card-head">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#C9A227" stroke-width="3.2" stroke-linecap="round">
+            <line x1="50" y1="4" x2="50" y2="16"/>
+            <line x1="50" y1="4" x2="50" y2="16" transform="rotate(60 50 16)"/>
+            <line x1="50" y1="4" x2="50" y2="16" transform="rotate(120 50 16)"/>
+            <line x1="50" y1="4" x2="50" y2="16" transform="rotate(180 50 16)"/>
+            <line x1="50" y1="4" x2="50" y2="16" transform="rotate(240 50 16)"/>
+            <line x1="50" y1="4" x2="50" y2="16" transform="rotate(300 50 16)"/>
+          </g>
+          <polygon points="35,42 65,42 58,72 42,72" fill="currentColor"/>
+          <rect x="41" y="72" width="18" height="5" fill="currentColor"/>
+        </svg>
+        <h2>Maître des Festivités</h2>
+      </div>
+      <p class="quote">« Une division qui ne vit pas oublie pourquoi elle se bat. »</p>
+      <p class="criteria">Décerné à celui qui organise le plus d'événements, tournois et entraînements collectifs au sein de la division.</p>
+      <div class="card-foot">
+        <span class="holder">Détenteur actuel : à définir</span>
+        <span class="max-tag">1 détenteur max</span>
+      </div>
+    </article>
+
+  </div>
+
+  <section class="rules">
+    <h3>📜 Règles générales</h3>
+    <ul>
+      <li><span class="mark">⚔️</span> Chaque titre ne peut être porté que par une seule personne à la fois.</li>
+      <li><span class="mark">🔁</span> Un titre peut être retiré et transmis si un autre membre démontre un investissement supérieur.</li>
+      <li><span class="mark">🎖️</span> Les titres sont validés par le Capitaine ou le Vice-Capitaine de la 11ème Division.</li>
+      <li><span class="mark">🌟</span> Un même membre peut cumuler plusieurs titres s'il excelle dans plusieurs domaines à la fois.</li>
+    </ul>
+  </section>
+</main>
+
+<div class="waves"></div>
+<footer>11ème Division — Ceux qui ne reculent jamais</footer>
+
+</body>
+</html>
